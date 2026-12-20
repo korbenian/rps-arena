@@ -1,0 +1,29 @@
+'use client'
+import { useState } from "react"
+
+import { DragDropProvider } from '@dnd-kit/react';
+import { useSortable } from '@dnd-kit/react/sortable';
+import { move } from '@dnd-kit/helpers';
+ function SortableRow({id,index,value,onRename}:{id:string,index:number,value:string,onRename:(nextvalue:string)=>void}){
+    const{ref,handleRef,isDragging}=useSortable({id,index})
+return(
+    <li
+    ref={ref}
+    className={`flex items-center gap-2 rounded border p-2 ${
+        isDragging ? 'opacity-60' : ''
+      }`}>
+<button
+ref={handleRef}
+type="button"
+aria-label="Перетащить ход"
+>
+    ::
+</button>
+<span>#{index}</span>
+<input type="text" value={value} onChange={(e)=>onRename(e.target.value)} />
+
+    </li>
+)
+
+
+}
